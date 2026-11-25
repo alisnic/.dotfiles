@@ -36,6 +36,10 @@
       "rev": "2d7c2db2507fa3c4956142ee607431ddb2828639",
       "src": "https://github.com/stevearc/dressing.nvim"
     },
+    "garbage-day.nvim": {
+      "rev": "225b715cf7e502977e5e040219cf5009eed70ee1",
+      "src": "https://github.com/zeioth/garbage-day.nvim"
+    },
     "gitsigns.nvim": {
       "rev": "8d82c240f190fc33723d48c308ccc1ed8baad69d",
       "src": "https://github.com/lewis6991/gitsigns.nvim"

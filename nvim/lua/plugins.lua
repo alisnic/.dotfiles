@@ -69,6 +69,12 @@ require("bqf").setup({
 })
 
 add({ gh("neovim/nvim-lspconfig") })
+
+add({ gh("zeioth/garbage-day.nvim") })
+require("garbage-day").setup({
+  grace_period = 60 * 5,
+})
+
 add({ gh("folke/lazydev.nvim") })
 require("lazydev").setup({
   library = {
