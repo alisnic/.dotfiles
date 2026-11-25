@@ -14,8 +14,8 @@ process.stdin.on("end", () => {
   const parts = [
     gitField(data),
     contextField(data),
-    field("5h", limits && limits.five_hour),
-    field("7d", limits && limits.seven_day),
+    field("5h", limits && limits.five_hour, 50),
+    field("7d", limits && limits.seven_day, 50),
     field("spend", limits && limits.spend_limit),
   ].filter(Boolean);
 
@@ -102,10 +102,12 @@ function fmtTokens(n) {
   return `${n}`;
 }
 
-function field(label, window) {
+function field(label, window, hideUpTo = -1) {
   if (!window) return null;
 
   const percent = Math.round(window.used_percentage);
+  if (percent <= hideUpTo) return null;
+
   const resets = new Date(window.resets_at * 1000).toLocaleTimeString([], {
     hour: "2-digit",
     minute: "2-digit",
