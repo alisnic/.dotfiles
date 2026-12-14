@@ -48,8 +48,7 @@ function contextField(data) {
   const usage = contextUsage(data);
   if (!usage) return null;
 
-  const { percent, used, size } = usage;
-  return `${dim("ctx")} ${color(percent)}${dim(` (${fmtTokens(used)}/${fmtTokens(size)})`)}`;
+  return `${dim("")} ${color(usage.percent)}`;
 }
 
 function contextUsage(data) {
@@ -94,12 +93,6 @@ function lastAssistantUsage(transcriptPath) {
   }
 
   return null;
-}
-
-function fmtTokens(n) {
-  if (n >= 1_000_000) return `${Math.round((n / 1_000_000) * 10) / 10}M`;
-  if (n >= 1_000) return `${Math.round(n / 1_000)}k`;
-  return `${n}`;
 }
 
 function field(label, window, hideUpTo = -1) {
