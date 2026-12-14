@@ -83,7 +83,7 @@ local function is_typescript_client(client)
   return client and (client.name == "tsgo" or client.name == "ts7" or client.name == "tsrs")
 end
 
-local function refresh_typescript_diagnostics(bufnr, client_id, only_visible)
+local function refresh_typescript_diagnostics(bufnr, client_id)
   if not vim.api.nvim_buf_is_valid(bufnr) then
     return
   end
@@ -97,7 +97,9 @@ local function refresh_typescript_diagnostics(bufnr, client_id, only_visible)
     return
   end
 
-  vim.lsp.diagnostic._refresh(bufnr, client_id, only_visible)
+  client:request("textDocument/diagnostic", {
+    textDocument = vim.lsp.util.make_text_document_params(bufnr),
+  }, nil, bufnr)
 end
 
 vim.lsp.config("*", {
@@ -112,14 +114,14 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end
 
     if is_typescript_client(client) then
-      refresh_typescript_diagnostics(args.buf, client.id, true)
+      refresh_typescript_diagnostics(args.buf, client.id)
       vim.api.nvim_clear_autocmds({ buffer = args.buf, group = typescript_diagnostics_group })
 
       vim.api.nvim_create_autocmd({ "BufEnter", "BufWritePost" }, {
         buffer = args.buf,
         group = typescript_diagnostics_group,
         callback = function()
-          refresh_typescript_diagnostics(args.buf, client.id, true)
+          refresh_typescript_diagnostics(args.buf, client.id)
         end,
       })
     end
