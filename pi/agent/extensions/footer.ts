@@ -58,9 +58,7 @@ export default function (pi: ExtensionAPI) {
           const context = ctx.getContextUsage();
           if (context) {
             const color = (context.percent ?? 0) > 90 ? 'error' : (context.percent ?? 0) > 70 ? 'warning' : 'dim';
-            parts.push(
-              theme.fg(color, `Ctx ${formatTokens(context.tokens || 0)}/${formatTokens(context.contextWindow)}`)
-            );
+            parts.push(theme.fg(color, ` ${context.percent == null ? '?' : Math.round(context.percent)}%`));
           }
 
           let cwd = ctx.sessionManager.getCwd();
